@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Story of Kindness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+            overflow: hidden;
+        }
+
+        /* Floating background particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            animation: float-up infinite linear;
+            opacity: 0.5;
+            font-size: 20px;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        .book-container {
+            width: 100%;
+            max-width: 800px;
+            height: 60vh;
+            min-height: 500px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Book spine effect */
+        .book-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(to right, #e0e0e0 0%, #ffffff 100%);
+            z-index: 20;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .pages-wrapper {
+            flex-grow: 1;
+            position: relative;
+            padding: 40px 40px 40px 70px; /* Extra left padding for spine */
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 50px 60px 50px 80px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            z-index: 5;
+        }
+
+        .page.previous {
+            transform: translateX(-50px);
+            opacity: 0;
+        }
+
+        .illustration {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            animation: gentle-bounce 3s infinite ease-in-out;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p.story-text {
+            font-family: 'Lora', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #e67e22;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .controls {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+            border-top: 1px solid #eeeeee;
+            z-index: 20;
+            padding-left: 70px;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 62, 80, 0.3);
+        }
+
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .progress {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Specific Page Styles */
+        #page-cover {
+            background: linear-gradient(135deg, #fff9f0 0%, #ffffff 100%);
+        }
+        
+        #page-cover h1 {
+            color: #d35400;
+            font-size: 3rem;
+        }
+
+        #page-cover p {
+            font-family: 'Poppins', sans-serif;
+            color: #7f8c8d;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .book-container { height: 75vh; min-height: 600px; }
+            .page { padding: 30px 20px 30px 50px; }
+            p.story-text { font-size: 1.1rem; }
+            h1 { font-size: 2rem; }
+            .illustration { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="book-container">
+        <div class="pages-wrapper">
+            
+            <div class="page active" id="page-0">
+                <div class="illustration">✨</div>
+                <h1>A Drop of Kindness</h1>
+                <p>A True Story
+                By @krishnaeyee</p>
+            </div>
+
+            <div class="page" id="page-1">
+                <div class="illustration">🚕</div>
+                <p class="story-text">Today, while returning home, I booked an Uber ride. The hum of the city went by—an ordinary day, until an unexpected pause.</p>
+            </div>
+
+            <div class="page" id="page-2">
+                <div class="illustration">🚰</div>
+                <p class="story-text">On the way, the driver bhaiya asked gently, "Can I stop to drink water from a public cooler?"</p>
+                <p class="story-text">I smiled and said, <span class="highlight">"Of course, aap jaake pani pi lo."</span></p>
+                <p class="story-text">But he returned with a disappointed sigh. <br>"Ma’am.. pani bahut garam hai."</p>
+            </div>
+
+            <div class="page" id="page-3">
+                <div class="illustration">💧</div>
+                <p class="story-text">There were no nearby shops, but we kept driving. A little further down, we found one.</p>
+                <p class="story-text">I bought a chilled bottle of water and gave it to him. He drank it quietly, finally finding relief.</p>
+            </div>
+
+            <div class="page" id="page-4">
+                <div class="illustration">🥺</div>
+                <p class="story-text">What happened next honestly shocked me.</p>
+                <p class="story-text">When we reached my destination, he thanked me and said... <br><br><span class="highlight">"Itne saalon se kaam kar raha hoon, par kisi ne itni kindness nahi dikhayi."</span></p>
+            </div>
+
+            <div class="page" id="page-5">
+                <div class="illustration">🌻</div>
+                <p class="story-text">I just sat there thinking… have we really reached a point where offering someone a bottle of water feels like such a big act of kindness?</p>
+                <p class="story-text">I truly feel the world needs more kindness. <br><br><strong>Sometimes the smallest gestures mean the most to someone.</strong></p>
+            </div>
+
+        </div>
+
+        <div class="controls">
+            <button id="btn-prev" onclick="prevPage()" disabled>◄ Back</button>
+            <div class="progress" id="page-indicator">Cover</div>
+            <button id="btn-next" onclick="nextPage()">Next ►</button>
+        </div>
+    </div>
+
+    <script>
+        const totalPages = 5;
+        let currentPage = 0;
+
+        function updateBook() {
+            // Update pages classes for animation
+            for (let i = 0; i <= totalPages; i++) {
+                const page = document.getElementById('page-' + i);
+                if (i === currentPage) {
+                    page.className = 'page active';
+                } else if (i < currentPage) {
+                    page.className = 'page previous';
+                } else {
+                    page.className = 'page';
+                }
+            }
+
+            // Update buttons
+            document.getElementById('btn-prev').disabled = currentPage === 0;
+            document.getElementById('btn-next').disabled = currentPage === totalPages;
+            
+            if (currentPage === totalPages) {
+                document.getElementById('btn-next').innerText = 'The End';
+            } else {
+                document.getElementById('btn-next').innerText = 'Next ►';
+            }
+
+            // Update Indicator
+            const indicator = document.getElementById('page-indicator');
+            if (currentPage === 0) {
+                indicator.innerText = "Cover";
+            } else {
+                indicator.innerText = `Page ${currentPage} of ${totalPages}`;
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                updateBook();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updateBook();
+            }
+        }
+
+        // Generate gentle floating particles in background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['✨', '💧', '🤍', '🌻'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                
+                container.appendChild(particle);
+                
+                // Remove after animation completes
+                setTimeout(() => {
+                    particle.remove();
+                }, 10000);
+            }, 800);
+        }
+
+        window.onload = () => {
+            updateBook();
+            createParticles();
+        };
+    </script>
+</body>
+</html>
